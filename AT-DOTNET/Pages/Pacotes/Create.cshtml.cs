@@ -15,6 +15,6 @@ public class CreateModel(DatabaseContext dbContext) : PageModel
         if (!ModelState.IsValid) return Page();
         dbContext.PacotesTuristicos.Add(Pacote);
         await dbContext.SaveChangesAsync();
-        return RedirectToPage("Index");
+        return RedirectToPage("./Index");
     }
 }
