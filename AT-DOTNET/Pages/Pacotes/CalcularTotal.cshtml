@@ -1,0 +1,29 @@
+@page
+@model AT_DOTNET.Pages.Pacotes.CalcularTotalModel
+
+<h2>Calcular Total da Reserva</h2>
+
+<form method="post">
+    <select asp-for="PacoteId" asp-items="Model.Pacotes" class="form-select mb-2">
+        <option value="">Pacote...</option>
+    </select>
+
+    <div class="mb-2">
+        <label asp-for="Dias" class="form-label">Dias</label>
+        <input asp-for="Dias" type="number" min="1" class="form-control" />
+    </div>
+
+    <div class="mb-2">
+        <label asp-for="Pessoas" class="form-label">Pessoas</label>
+        <input asp-for="Pessoas" type="number" min="1" class="form-control" />
+    </div>
+
+    <button type="submit" class="btn btn-primary">Calcular</button>
+</form>
+
+@if (Model.Total.HasValue)
+{
+    <div class="alert alert-success mt-3">
+        Total: <strong>@Model.Total.Value.ToString("C")</strong>
+    </div>
+}

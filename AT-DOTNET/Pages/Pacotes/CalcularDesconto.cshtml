@@ -1,0 +1,20 @@
+@page
+@model AT_DOTNET.Pages.Pacotes.CalcularDescontoModel
+
+<h2>Calcular Desconto (10%)</h2>
+
+<form method="post">
+    <div class="mb-3">
+        <label>Preço do pacote (R$)</label>
+        <input asp-for="Preco" type="number" step="0.01" min="0" class="form-control" />
+    </div>
+    <button type="submit" class="btn btn-primary">Calcular</button>
+</form>
+
+@if (Model.PrecoComDesconto.HasValue)
+{
+    <div class="alert alert-success mt-3">
+        <p>Preço original: <strong>@Model.Preco.ToString("C")</strong></p>
+        <p>Preço com desconto (10%): <strong>@Model.PrecoComDesconto.Value.ToString("C")</strong></p>
+    </div>
+}

@@ -1,0 +1,42 @@
+@page
+@model AT_DOTNET.Pages.AnotacoesModel
+
+<h2>Anotações</h2>
+
+<form method="post">
+    <div class="mb-2">
+        <label asp-for="NomeAnotacao">Nome do arquivo</label>
+        <input asp-for="NomeAnotacao" class="form-control" />
+        <span asp-validation-for="NomeAnotacao" class="text-danger"></span>
+    </div>
+
+    <div class="mb-2">
+        <label asp-for="ConteudoAnotacao">Conteúdo</label>
+        <textarea asp-for="ConteudoAnotacao" class="form-control" rows="4"></textarea>
+        <span asp-validation-for="ConteudoAnotacao" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Salvar</button>
+</form>
+
+<h3 class="mt-4">Arquivos</h3>
+
+@if (Model.Arquivos.Count == 0)
+{
+    <p><em>Nenhuma anotação ainda.</em></p>
+}
+else
+{
+    <ul>
+        @foreach (var a in Model.Arquivos)
+        {
+            <li><a asp-page="Anotacoes" asp-route-arquivo="@a">@a</a></li>
+        }
+    </ul>
+}
+
+@if (Model.ConteudoSelecionado != null)
+{
+    <h3 class="mt-4">@Model.ArquivoSelecionado</h3>
+    <pre>@Model.ConteudoSelecionado</pre>
+}

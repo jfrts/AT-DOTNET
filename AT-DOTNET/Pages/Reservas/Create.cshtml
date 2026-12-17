@@ -1,0 +1,24 @@
+@page
+@model CreateModel
+
+<h2>Nova Reserva</h2>
+
+<form method="post">
+    <div asp-validation-summary="All" class="text-danger"></div>
+
+    <select asp-for="ClienteId" asp-items="Model.Clientes" class="form-select mb-2">
+        <option value="">Cliente...</option>
+    </select>
+
+    <select asp-for="PacoteTuristicoId" asp-items="Model.Pacotes" class="form-select mb-2">
+        <option value="">Pacote...</option>
+    </select>
+    
+    <div class="mb-2">
+        <label asp-for="NomeResponsavel">Responsável</label>
+        <input asp-for="NomeResponsavel" class="form-control" />
+        <span asp-validation-for="NomeResponsavel" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Reservar</button>
+</form>

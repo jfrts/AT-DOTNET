@@ -1,0 +1,34 @@
+@page
+@model AT_DOTNET.Pages.Pacotes.CreateModel
+
+<h2>Novo Pacote</h2>
+
+<form method="post">
+    <div asp-validation-summary="All" class="text-danger"></div>
+
+    <div class="mb-2">
+        <label asp-for="Pacote.Titulo">Título</label>
+        <input asp-for="Pacote.Titulo" class="form-control" />
+        <span asp-validation-for="Pacote.Titulo" class="text-danger"></span>
+    </div>Aldeia-bonus
+
+    <div class="mb-2">
+        <label asp-for="Pacote.DataInicio">Data de início</label>
+        <input asp-for="Pacote.DataInicio" type="date" class="form-control" />
+        <span asp-validation-for="Pacote.DataInicio" class="text-danger"></span>
+    </div>
+
+    <div class="mb-2">
+        <label asp-for="Pacote.CapacidadeMaxima">Capacidade</label>
+        <input asp-for="Pacote.CapacidadeMaxima" type="number" class="form-control" />
+        <span asp-validation-for="Pacote.CapacidadeMaxima" class="text-danger"></span>
+    </div>
+
+    <div class="mb-2">
+        <label asp-for="Pacote.Preco">Preço</label>
+        <input asp-for="Pacote.Preco" type="number" step="0.01" class="form-control" />
+        <span asp-validation-for="Pacote.Preco" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Salvar</button>
+</form>
