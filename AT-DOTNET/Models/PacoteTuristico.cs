@@ -1,4 +1,5 @@
 using System.ComponentModel.DataAnnotations;
+using Microsoft.AspNetCore.Mvc.ModelBinding.Validation;
 
 namespace AT_DOTNET.Models;
 
@@ -8,7 +9,7 @@ public class PacoteTuristico
     
     [Required(ErrorMessage = "Informe o título.")]
     [MinLength(3, ErrorMessage = "Título deve ter no mínimo 3 caracteres.")]
-    public string Titulo { get; set; }
+    public string Titulo { get; set; } = string.Empty;
     
     [Required]
     public DateTime DataInicio { get; set; }
@@ -19,9 +20,11 @@ public class PacoteTuristico
     [Range(0.01, double.MaxValue, ErrorMessage = "Preço inválido.")]
     public decimal Preco { get; set; }
     
-    public List<Destino> Destinos { get; set; }
+    [ValidateNever]
+    public List<Destino> Destinos { get; set; } = [];
     
-    public List<Reserva> Reservas { get; set; }
+    [ValidateNever]
+    public List<Reserva> Reservas { get; set; } = [];
     
     public bool IsDeleted { get; set; } = false;
 }

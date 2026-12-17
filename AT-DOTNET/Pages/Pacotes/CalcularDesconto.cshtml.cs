@@ -1,7 +1,6 @@
 using AT_DOTNET.Services;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
-using AT_DOTNET.Services;
 
 namespace AT_DOTNET.Pages.Pacotes;
 
