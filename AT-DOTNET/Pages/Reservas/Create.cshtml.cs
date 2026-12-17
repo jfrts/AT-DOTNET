@@ -35,11 +35,27 @@ public class CreateModel(
 
     public async Task<IActionResult> OnPostAsync()
     {
-        var (ok, erro) = await service.CriarAsync(ClienteId, PacoteTuristicoId);
-        if (!ok) ModelState.AddModelError("", erro);
+        if (!ModelState.IsValid)
+        {
+            await CarregarSelectsAsync();
+            return Page();
+        }
 
+        var (ok, erro) = await service.CriarAsync(ClienteId, PacoteTuristicoId);
+        if (ok)
+        {
+            TempData["Sucesso"] = "Reserva criada com sucesso.";
+            return RedirectToPage();
+        }
+
+        ModelState.AddModelError("", erro);
+        await CarregarSelectsAsync();
+        return Page();
+    }
+
+    private async Task CarregarSelectsAsync()
+    {
         Clientes = new SelectList(await dbContext.Clientes.ToListAsync(), "Id", "Nome");
         Pacotes = new SelectList(await dbContext.PacotesTuristicos.ToListAsync(), "Id", "Titulo");
-        return Page();
     }
 }

@@ -6,6 +6,11 @@
 <form method="post">
     <div asp-validation-summary="All" class="text-danger"></div>
 
+    @if (TempData["Sucesso"] is string sucesso)
+    {
+        <div class="alert alert-success">@sucesso</div>
+    }
+
     <select asp-for="ClienteId" asp-items="Model.Clientes" class="form-select mb-2">
         <option value="">Cliente...</option>
     </select>

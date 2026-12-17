@@ -1,6 +1,7 @@
 using AT_DOTNET.Data;
 using AT_DOTNET.Models;
 using AT_DOTNET.Services;
+using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -8,8 +9,19 @@ var builder = WebApplication.CreateBuilder(args);
 // Add services to the container.
 builder.Services.AddRazorPages();
 
+builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)
+    .AddCookie(options =>
+    {
+        options.LoginPath = "/Login";
+        options.LogoutPath = "/Login";
+        options.AccessDeniedPath = "/Login";
+    });
+
 builder.Services.AddDbContext<DatabaseContext>(options =>
     options.UseSqlite(builder.Configuration.GetConnectionString("DefaultConnection")));
+
+builder.Services.AddDbContext<NewDbContext>(options =>
+    options.UseSqlite(builder.Configuration.GetConnectionString("NewDbContext")));
 
 builder.Services.AddScoped<DescontoService>();
 builder.Services.AddSingleton<LogService>();
@@ -29,6 +41,7 @@ app.UseHttpsRedirection();
 
 app.UseRouting();
 
+app.UseAuthentication();
 app.UseAuthorization();
 
 app.MapStaticAssets();
@@ -37,6 +50,9 @@ app.MapRazorPages()
 
 using (var scope = app.Services.CreateScope())
 {
+    var newDbContext = scope.ServiceProvider.GetRequiredService<NewDbContext>();
+    newDbContext.Database.EnsureCreated();
+
     var dbContext = scope.ServiceProvider.GetRequiredService<DatabaseContext>();
 
     if (!dbContext.Clientes.Any())
